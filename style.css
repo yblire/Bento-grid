@@ -1,0 +1,338 @@
+/* 定义字体 */
+@font-face {
+  font-family: "DM Sans";
+  /* 注意：这里的路径要根据你 CSS 文件的位置调整。
+       假设你的 CSS 在根目录，路径就是下面这样： */
+  src: url("assets/fonts/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 900; /* 定义可变字重的范围 */
+  font-style: normal;
+}
+
+/* 针对斜体（如果有需要） */
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/fonts/DMSans-Italic-VariableFont_opsz,wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+*,
+*::after,
+*:before {
+  margin: 0;
+  padding: 0;
+}
+html {
+  font-size: 62.5%;
+}
+/* 建议加在 body 样式附近 */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block; /* 消除图片底部的微小缝隙 */
+}
+:root {
+  --color-Purple-100: hsl(254, 88%, 90%);
+  --color-Purple-500: hsl(256, 67%, 59%);
+  --color-Yellow-100: hsl(31, 66%, 93%);
+  --color-Yellow-500: hsl(39, 100%, 71%);
+  --color-White: hsl(0, 0%, 100%);
+  --color-Black: hsl(0, 0%, 7%);
+}
+/* 使用字体 */
+body {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  padding: 3.2rem;
+  font-size: 1.8rem;
+  background-color: #f3f4f6;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 3.2rem;
+  max-width: 37rem;
+}
+
+/* 这样有点儿偏
+.review-section {
+  text-align: center;
+}
+
+.review-section h1 {
+  ch感觉用不太好啊
+  max-width: 24rem;
+  line-height: 1.05;
+}  */
+
+.review-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--color-Purple-500);
+  padding: 3rem 4rem;
+  border-radius: 1rem;
+  box-shadow: 0.1rem 0.1rem 0.5rem hsl(256 67% 59% /0.5);
+}
+.review-section h1 {
+  /*为社么把下面那个去掉了，他也和旁边的一样了*/
+  /* max-width: 24rem; */
+  line-height: 1.05;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--color-White);
+  font-weight: 500;
+}
+.review-section span {
+  color: var(--color-Yellow-500);
+}
+.star {
+  margin-bottom: 0.8rem;
+}
+.star ion-icon {
+  font-size: 2.4rem;
+  color: #f7c948;
+  margin-right: 0.3rem;
+}
+
+.number-5-star {
+  /*为社么那么靠左?*/
+  text-align: center;
+  color: var(--color-White);
+  font-size: 1.6rem;
+  opacity: 0.5;
+  padding-left: 1rem;
+  font-weight: 300;
+}
+
+.account-section {
+  background-color: var(--color-White);
+  border-radius: 1rem;
+  box-shadow:
+    0.8rem 0.8rem 2.4rem rgba(0, 0, 0, 0.08),
+    0.2rem 0.2rem 0.6rem rgba(0, 0, 0, 0.04);
+  padding: 1rem 2rem;
+}
+
+.account-section img {
+  max-width: 100%;
+}
+
+.account-content {
+  font-weight: 900;
+  font-size: 2.2rem;
+  /**为什么字体不粘满全行
+  浏览器不是按“行数”排字的，
+而是按“当前行还能不能完整放下下一个词”来排的*/
+  /* background-color: red; */
+}
+
+.post-schedult-section {
+  background-color: var(--color-Yellow-500);
+  padding: 0.8rem 1.6rem;
+  padding-bottom: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: 0.1rem 0.1rem 0.5rem hsl(39, 100%, 71%);
+}
+.post-content {
+  margin-bottom: 1.4rem;
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.5;
+}
+.post-schedult-section img {
+  max-width: 65%;
+  display: block;
+  margin-bottom: -2rem;
+}
+
+.post-timing-section {
+  background-color: var(--color-Purple-100);
+  padding: 2rem;
+  text-align: center;
+  border-radius: 1rem;
+  box-shadow: 0.1rem 0.1rem 0.5rem var(--color-Purple-100);
+}
+.title {
+  margin-bottom: 1.6rem;
+  font-weight: 600;
+  font-size: 2.2rem;
+}
+.post-timing-section img {
+  max-width: 100%;
+}
+.description {
+  margin-top: 1rem;
+  letter-spacing: 0.8;
+  line-height: 1.2;
+  font-size: 1.8rem;
+  font-weight: 500;
+  text-align: center;
+  /* 每一行都会以“自己的那一行宽度”为中心对齐，
+而不是统一贴左。 */
+  /* background-color: red; */
+}
+
+.grow-follow-section {
+  background-color: var(--color-Purple-500);
+  border-radius: 1rem;
+  box-shadow: 0.1rem 0.1rem 0.5rem var(--color-Purple-500);
+  padding: 2rem 4rem;
+}
+.grow-follow-section img {
+  max-width: 100%;
+}
+.grow-description {
+  margin-top: 2rem;
+  color: var(--color-White);
+  font-size: 3rem;
+  text-align: center;
+  line-height: 0.8;
+}
+.audience-growth-section {
+  background-color: var(--color-White);
+  border-radius: 1rem;
+  box-shadow:
+    0.8rem 0.8rem 2.4rem rgba(0, 0, 0, 0.08),
+    0.2rem 0.2rem 0.6rem rgba(0, 0, 0, 0.04);
+  padding: 1rem 2rem;
+}
+.audience-growth-section img {
+  max-width: 55%;
+}
+.growth-percentage {
+  font-size: 4rem;
+  opacity: 0.6;
+}
+.growth-percentage .arrow {
+  display: inline-block;
+  vertical-align: middle;
+  transform: translateY(-0.8rem);
+}
+.faster {
+  margin-bottom: 2rem;
+  margin-top: 0.8rem;
+}
+
+.create-section {
+  padding: 2rem 2rem 1.6rem 2rem;
+  background-color: #fff4e6;
+  border-radius: 1rem;
+  box-shadow: 0.1rem 0.1rem 0.5rem #fff4e6;
+}
+.create-section p {
+  font-weight: 600;
+  font-size: 2.6rem;
+  line-height: 0.8;
+  margin-bottom: 2rem;
+  /* background-color: red; */
+}
+.create-section p span {
+  color: var(--color-Purple-500);
+}
+.create-section img {
+  max-width: 70%;
+}
+
+.content-section {
+  background-color: var(--color-Yellow-500);
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+}
+.content-section p {
+  font-weight: 600;
+  font-size: 2.4rem;
+  line-height: 1;
+  margin-bottom: 2rem;
+}
+.content-section img {
+  max-width: 70%;
+}
+
+@media (min-width: 900px) {
+  /* 建议把宽度改大一点，640px 放4列太挤了 */
+  main {
+    grid-template-columns: repeat(4, 1fr);
+    /* 显式定义行高比例，或者让内容自适应 */
+    grid-template-rows: auto auto auto;
+    gap: 2.4rem; /* 间隙稍微调小一点，更紧凑 */
+    max-width: 110rem;
+    margin: 0 auto;
+  }
+
+  /* 1. 第一列：左侧高卡片 */
+  .create-section {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3; /* 跨越第1和第2行 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* 2. 第一列：左下角黄色小卡片 */
+  .content-section {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4; /* 第3行 */
+  }
+
+  /* 3. 中间顶部：紫色大卡片 */
+  .review-section {
+    grid-column: 2 / 4; /* 跨越中间两列 */
+    grid-row: 1 / 2;
+  }
+
+  /* 4. 第四列：右侧长条紫色卡片 */
+  .post-timing-section {
+    grid-column: 4 / 5;
+    grid-row: 1 / 3; /* 跨越第1和第2行，与左侧create-section高度呼应 */
+  }
+
+  /* 5. 中间：白色账号管理卡片 */
+  .account-section {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+  }
+
+  /* 6. 中间：黄色日程卡片 */
+  .post-schedult-section {
+    grid-column: 3 / 4;
+    grid-row: 2 / 3;
+  }
+
+  /* 7. 中间底部：白色数据增长卡片 */
+  .audience-growth-section {
+    grid-column: 2 / 3;
+    grid-row: 3 / 4;
+  }
+
+  /* 8. 右下角：紫色增长卡片（横向） */
+  .grow-follow-section {
+    grid-column: 3 / 5; /* 跨越第3和第4列 */
+    grid-row: 3 / 4;
+
+    /* 这个卡片在桌面端是横向排列的（左图右文） */
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  /* 针对横向排列时的微调 */
+  .grow-follow-section img {
+    width: 50%; /* 图片占一半 */
+    max-width: unset; /* 取消之前的限制 */
+  }
+  .grow-follow-section .grow-description {
+    margin-top: 0;
+    text-align: left; /* 文字改为左对齐 */
+    font-size: 2.4rem; /* 稍微调整字体大小 */
+  }
+}
